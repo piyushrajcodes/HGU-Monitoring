@@ -11,12 +11,24 @@ events through the Flask SQLAlchemy repository.
 
 Run commands from the project root unless noted.
 
-1. Copy `.env.example` to `.env`. Generate two distinct random secrets and
-   replace `JWT_SECRET` and `HGU_INTERNAL_API_KEY`:
+1. From the project root, copy `.env.example` to `.env` (the Express service
+   reads this root-level file, not `express-server\.env`):
 
    ```powershell
-   python -c "import secrets; print(secrets.token_hex(32))"
+   Copy-Item .env.example .env
    ```
+
+   Generate two distinct secrets locally:
+
+   ```powershell
+   $jwtSecret = python -c "import secrets; print(secrets.token_hex(32))"
+   $internalKey = python -c "import secrets; print(secrets.token_hex(32))"
+   ```
+
+   Open `.env` in VS Code and replace the template values for `JWT_SECRET` and
+   `HGU_INTERNAL_API_KEY` with `$jwtSecret` and `$internalKey` respectively.
+   Keep these values private; do not paste them into chat, commit them, or use
+   the example placeholders.
 
    Set `DATABASE_URL` to a PostgreSQL database you created, for example
    `postgresql+psycopg://hgu_app:YOUR_URL_ENCODED_PASSWORD@127.0.0.1:5432/hgu_portal`.

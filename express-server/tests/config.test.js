@@ -14,7 +14,7 @@ test('configuration rejects template secrets and shared JWT/internal secrets', (
         ...validEnv,
         JWT_SECRET: 'replace-with-a-random-secret-at-least-32-characters',
       }),
-    /JWT_SECRET/,
+    /project-root \.env file/,
   );
   assert.throws(
     () =>

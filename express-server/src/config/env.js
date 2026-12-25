@@ -13,14 +13,18 @@ function loadConfig(env = process.env) {
     jwtSecret.length < 32 ||
     /^(replace-with|change-me)/i.test(jwtSecret)
   ) {
-    throw new Error('JWT_SECRET must be set to at least 32 characters.');
+    throw new Error(
+      'JWT_SECRET is missing, is still a template value, or is shorter than 32 characters. Set it in the project-root .env file.',
+    );
   }
   if (
     !internalApiKey ||
     internalApiKey.length < 32 ||
     /^(replace-with|change-me)/i.test(internalApiKey)
   ) {
-    throw new Error('HGU_INTERNAL_API_KEY must be set to at least 32 characters.');
+    throw new Error(
+      'HGU_INTERNAL_API_KEY is missing, is still a template value, or is shorter than 32 characters. Set it in the project-root .env file.',
+    );
   }
   if (jwtSecret === internalApiKey) {
     throw new Error('JWT_SECRET and HGU_INTERNAL_API_KEY must be different values.');
