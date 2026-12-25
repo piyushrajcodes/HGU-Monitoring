@@ -1,0 +1,30 @@
+{
+  "name": "hgu-express-gateway",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Authenticated Express API gateway for the HGU monitoring portal",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test tests/*.test.js",
+    "seed:demo": "node scripts/seed-demo-users.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "axios": "1.23.0",
+    "bcrypt": "6.0.0",
+    "cors": "2.8.5",
+    "dotenv": "16.6.1",
+    "express": "4.22.3",
+    "express-rate-limit": "7.5.1",
+    "express-validator": "7.3.2",
+    "helmet": "8.1.0",
+    "jsonwebtoken": "9.0.2"
+  },
+  "devDependencies": {
+    "supertest": "7.1.4"
+  }
+}

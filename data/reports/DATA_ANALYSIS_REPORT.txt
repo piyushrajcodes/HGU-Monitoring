@@ -1,0 +1,53 @@
+HGU DATA ANALYSIS AND INITIAL MODEL REPORT
+==========================================
+
+Source: PHD_Tag_Values_HGU_10Minutes.xlsx (sheet: PHD Data)
+
+DATASET
+-------
+11,545 records; 275 source columns (Timestamp + 274 sensor columns).
+Timestamp coverage: 2026-10-01 06:00:00 through 2026-12-20 10:00:00.
+Sampling interval: regular 10 minutes.
+One completely empty spreadsheet column was removed.
+No duplicate timestamps or duplicate complete rows were found.
+
+DATA QUALITY
+------------
+Six sensor columns had missing values, with 179 missing sensor readings total.
+Ten sensor columns were constant over the full observed period.
+The model feature set excluded constant and exact duplicate signals, while the
+cleaned export retains sensor columns for traceability.
+Short gaps up to 3 consecutive 10-minute samples were time-interpolated;
+remaining missing values were median-imputed for analysis.
+No hard-limit clipping or automatic spike deletion was performed because a
+verified tag master, engineering units, and alarm limits were not supplied.
+
+MODEL
+-----
+A preliminary unsupervised PCA model was trained with Hotelling T² and SPE/Q
+residual scores. The model uses 224 varying, non-duplicate sensor features,
+69 principal components, and retains approximately 95% of training variance.
+Data was split chronologically: first 80% for training, last 20% for holdout.
+Thresholds were set to the 99th percentile of training scores.
+
+Candidate anomaly rates:
+- Training period: approximately 1.5%.
+- Holdout period: approximately 68.8%.
+
+INTERPRETATION AND LIMITATIONS
+------------------------------
+The much higher holdout candidate rate indicates a significant change in the
+statistical distribution compared with the training window. Possible causes
+include operating-regime change, drift, process transition, or abnormal
+operation. These are statistical candidates, NOT confirmed plant faults.
+Investigate with plant engineers and use a verified healthy baseline before
+treating them as alarms.
+
+The dataset does not include a verified target mapping/tag master identifying
+hydrogen production, purity, PSA recovery, specific energy, or CO/CH4 slip.
+Therefore supervised regression models for those outputs were NOT trained.
+Provide the tag master and confirmed target columns to enable those models.
+
+Do not use this preliminary model for plant control or operational decisions.
+All thresholds, units, limits, operating modes, and alert persistence rules
+must be validated by authorized plant engineers before deployment.
