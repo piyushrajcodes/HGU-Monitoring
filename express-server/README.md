@@ -21,8 +21,7 @@ Run commands from the project root unless noted.
    Generate two distinct secrets locally:
 
    ```powershell
-   $jwtSecret = python -c "import secrets; print(secrets.token_hex(32))"
-   $internalKey = python -c "import secrets; print(secrets.token_hex(32))"
+   python -c "import secrets; print(secrets.token_urlsafe(48))"
    ```
 
    Open `.env` in VS Code and replace the template values for `JWT_SECRET` and
